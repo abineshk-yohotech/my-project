@@ -1,31 +1,64 @@
+# Week 1 - Day 1 (Second Half) | Task 2: Inheritance and Overriding
+# Written by: <Abinesh k>
 
-    # ---------- Task 2: SavingsAccount ----------
-class SavingsAccount(Account):
-    def __init__(self, owner, balance=0, min_balance=500):
-        super().__init__(owner, balance)      # reuse parent constructor
-        self.min_balance = min_balance
 
-    def withdraw(self, amount):               # overrides Account.withdraw
-        if self.balance - amount < self.min_balance:
+class InsufficientFundsError(Exception):
+    """Raised when a withdrawal is not allowed."""
+    pass
+
+
+# Parent class (same as Task 1, copied here so this file runs on its own)
+class Account:
+    def __init__(self, owner, balance=0):
+        self.owner = owner
+        self.balance = balance
+
+    def deposit(self, amount):
+        self.balance += amount
+        print(f"{self.owner} deposited {amount} -> balance {self.balance}")
+
+    def withdraw(self, amount):
+        if amount > self.balance:
             raise InsufficientFundsError(
                 f"Insufficient funds: balance {self.balance}, requested {amount}"
             )
         self.balance -= amount
         print(f"{self.owner} withdrew {amount} -> balance {self.balance}")
 
+    def show(self):
+        print(f"Account holder: {self.owner} | Balance: {self.balance}")
 
-# ---------- Task 2 test ----------
+    def __str__(self):
+        return f"{self.owner}'s account, balance = {self.balance}"
+
+
+# Child class
+class SavingsAccount(Account):
+    def __init__(self, owner, balance=0, min_balance=500):
+        super().__init__(owner, balance)    # parent sets owner and balance
+        self.min_balance = min_balance      # only the savings account has this
+
+    # overriding: same method name, but the rule is stricter
+    def withdraw(self, amount):
+        money_left = self.balance - amount
+        if money_left < self.min_balance:
+            raise InsufficientFundsError(
+                f"Insufficient funds: balance {self.balance}, requested {amount}"
+            )
+        self.balance = money_left
+        print(f"{self.owner} withdrew {amount} -> balance {self.balance}")
+
+
+# ---- test ----
 priya = SavingsAccount("Priya", 1500)
 
-for amount in (1200, 800):
+for request in [1200, 800]:
     try:
-        priya.withdraw(amount)
-    except InsufficientFundsError as e:
-        print("Error:", e)
+        priya.withdraw(request)
+    except InsufficientFundsError as err:
+        print("Error:", err)
 
 print(isinstance(priya, Account))
-# A SavingsAccount IS an Account: isinstance returns True for the class and its parents.
+# True, because SavingsAccount inherits from Account, so a savings account IS an account.
 
-# ---------- Bonus: __str__ ----------
-print()
-print(priya)    # SavingsAccount inherits __str__ from Account
+print(priya)   # bonus: __str__ is inherited from Account

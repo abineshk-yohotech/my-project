@@ -1,43 +1,72 @@
-# ---------- Part 1: Variables of every type ----------
-count = 6                          # int
-average = 9216.67                  # float
-store = "Chennai Branch"           # str
-sales = [12000, 0, 8500, 15000, -200, 9800]    # list
-manager = {"name": "Priya", "region": "South"} # dict
-regions = {"North", "South", "East", "West"}   # set
-quarter = ("Q1", 2026)             # tuple
+# Week 1 - Day 1 | Task 1: Sales Report Basics
+# Written by: <Abinesh k>
 
-print(count, type(count))
-print(average, type(average))
-print(store, type(store))
-print(sales, type(sales))
-print(manager, type(manager))
-print(regions, type(regions))
-print(quarter, type(quarter))
+# ---------------- Part 1: one variable for every data type ----------------
+branch_name = "Chennai Branch"                  # str
+total_days = 6                                  # int
+avg_sale = 9216.67                              # float
+sales = [12000, 0, 8500, 15000, -200, 9800]     # list
+shop_info = {"manager": "Priya", "city": "Chennai"}   # dict
+sale_months = {"Jan", "Feb", "Mar"}             # set
+financial_year = ("FY", 2026)                   # tuple
 
-print()  # blank line for readability
+print("--- Data types ---")
+for value in (branch_name, total_days, avg_sale, sales,
+              shop_info, sale_months, financial_year):
+    print(value, type(value))
 
-# ---------- Part 2: Loop through sales ----------
-TARGET = 30000
-total = 0
-target_reached = False
+# ---------------- Part 2: for loop version ----------------
+print("\n--- Sales report (for loop) ---")
+target = 30000
+running_total = 0
+crossed_target = False
 
-for x in sales:
-    if x <= 0:
-        print(f"Skipped invalid value {x}")
-        continue                      # skip zero / negative values
+for amount in sales:
+    # zero or negative sales are not real sales, so move on
+    if amount <= 0:
+        print(f"Skipped invalid value {amount}")
+        continue
 
-    total += x
-    print(f"Added {x} total {total}")
+    running_total += amount
+    print(f"Added {amount} total {running_total}")
 
-    if total > TARGET:
-        target_reached = True
-        break                         # stop as soon as total exceeds 30000
+    # no need to look at the remaining sales once we pass the target
+    if running_total > target:
+        crossed_target = True
+        break
 
-# ---------- Part 3: Final result ----------
-if target_reached:
-    print(f"Target reached. Stopped at {total}")
-elif total == TARGET:
-    print(f"Target met exactly at {total}")
+if crossed_target:
+    print(f"Target reached. Stopped at {running_total}")
+elif running_total == target:
+    print(f"Target met exactly at {running_total}")
 else:
-    print(f"Target not reached. Total is {total}")
+    print(f"Target not reached. Total is {running_total}")
+
+# ---------------- Bonus: same logic using a while loop ----------------
+print("\n--- Sales report (while loop) ---")
+running_total = 0
+crossed_target = False
+pos = 0
+
+while pos < len(sales):
+    amount = sales[pos]
+    pos += 1          # moved up here so that 'continue' can't cause an infinite loop
+
+    if amount <= 0:
+        print(f"Skipped invalid value {amount}")
+        continue
+
+    running_total += amount
+    print(f"Added {amount} total {running_total}")
+
+    if running_total > target:
+        crossed_target = True
+        break
+
+if crossed_target:
+    print(f"Target reached. Stopped at {running_total}")
+elif running_total == target:
+    print(f"Target met exactly at {running_total}")
+else:
+    print(f"Target not reached. Total is {running_total}")
+

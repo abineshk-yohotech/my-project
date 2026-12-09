@@ -1,35 +1,45 @@
+# Week 1 - Day 1 | Task 2: Functions and Comprehensions
+# Written by: <Abinesh k>
+
 prices = [500, 1200, 800, 2500, 300]
 
-# ---------- Functions ----------
+
 def apply_discount(price, discount=10):
-    """Return price after a percentage discount (default 10%)."""
-    return price - (price * discount / 100)
+    """Returns the price after cutting 'discount' percent (default 10)."""
+    amount_off = price * discount / 100
+    return price - amount_off
+
 
 def total(*args):
-    """Return the sum of any number of values."""
-    return sum(args)
+    """Adds up however many numbers are passed in."""
+    result = 0
+    for n in args:
+        result += n
+    return result
+
 
 def describe(**kwargs):
-    """Print every key and value passed in."""
+    """Prints every key and value that was passed in."""
     for key, value in kwargs.items():
-        print(f"  {key}: {value}")
+        print(f"   {key} = {value}")
 
-# ---------- Step-by-step output ----------
+
+# ---- testing the functions ----
 print("apply_discount(1000) ->", apply_discount(1000))
 print("apply_discount(1000, 25) ->", apply_discount(1000, 25))
 print("total(5, 10, 15) ->", total(5, 10, 15))
 
-print("describe(item='Laptop', price=50000, qty=2) ->")
-describe(item="Laptop", price=50000, qty=2)
+print("describe(name='Pen', price=20, stock=100) ->")
+describe(name="Pen", price=20, stock=100)
 
-# List comprehension: prices above 1000
-above_1000 = [p for p in prices if p > 1000]
-print("Above 1000:", above_1000)
+# ---- list comprehension: only prices above 1000 ----
+expensive = [p for p in prices if p > 1000]
+print("Above 1000:", expensive)
 
-# map() + lambda: add 18% GST, round to 2 decimals
-with_gst = list(map(lambda p: round(p * 1.18, 2), prices))
-print("With GST:", with_gst)
+# ---- map + lambda: add 18% GST and round to 2 decimals ----
+gst_prices = list(map(lambda p: round(p * 1.18, 2), prices))
+print("With GST:", gst_prices)
 
-# filter(): keep prices below 1000
-below_1000 = list(filter(lambda p: p < 1000, prices))
-print("Below 1000:", below_1000)
+# ---- filter: keep only prices below 1000 ----
+cheap = list(filter(lambda p: p < 1000, prices))
+print("Below 1000:", cheap)
