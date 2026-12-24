@@ -1,0 +1,3 @@
+Method,Test accuracy
+Scale before split (leakage),0.9824561403508771
+Fit scaler on train only,0.9824561403508771

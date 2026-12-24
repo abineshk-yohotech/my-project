@@ -1,0 +1,6 @@
+Figure,Insight
+01_department_salary.png,"Finance has the highest recorded average salary, 90,000, based on 1 salary record."
+02_salary_histogram.png,"Recorded salaries span 30,000 to 90,000, with a median of 56,000."
+03_id_salary_scatter.png,The scatter identifies individual salaries by department; employee ID does not explain salary.
+04_sorted_salary_line.png,"The difference between the highest and lowest recorded salaries is 60,000; this is not a time trend."
+05_department_salary_boxplot.png,"Sales has the widest observed salary range (22,000); groups are too small for strong conclusions."
